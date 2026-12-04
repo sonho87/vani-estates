@@ -248,34 +248,14 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              {
-                icon: "⌂",
-                title: "Buying",
-                desc: "Curated, verified listings and end-to-end support for homebuyers and investors.",
-                href: "/properties/?filter=Sale",
-                cta: "Browse to buy",
-              },
-              {
-                icon: "⌖",
-                title: "Renting",
-                desc: "Quality rental homes and reliable tenants across South Bangalore.",
-                href: "/properties/?filter=Rent",
-                cta: "Browse rentals",
-              },
-              {
-                icon: "❖",
-                title: "Property Management",
-                desc: "We manage tenants, rent, maintenance and paperwork — ideal for NRIs and busy owners.",
-                href: "/property-management/",
-                cta: "Learn more",
-              },
-              {
-                icon: "✦",
-                title: "Selling",
-                desc: "Right valuation and trusted buyers to sell your property faster.",
-                href: "/contact/",
-                cta: "Talk to us",
-              },
+              { icon: "⌂", title: "Buying", desc: "Verified resale homes and full support from first visit to registration.", href: "/properties/?filter=Sale", cta: "Browse homes" },
+              { icon: "✦", title: "Selling", desc: "A free valuation from recent sales nearby, and serious, checked buyers.", href: "/sell-your-property/", cta: "Free valuation" },
+              { icon: "⌖", title: "Renting", desc: "Rental homes for tenants, and reliable, verified tenants for owners.", href: "/properties/?filter=Rent", cta: "Browse rentals" },
+              { icon: "◈", title: "New Projects", desc: "RERA-registered launches from branded builders, with honest reviews.", href: "/projects/", cta: "See projects" },
+              { icon: "❖", title: "Property Management", desc: "Tenants, rent, repairs and paperwork handled. Ideal for NRIs and busy owners.", href: "/property-management/", cta: "Learn more" },
+              { icon: "✧", title: "Home Interiors", desc: "New flats, old flat renovation, villas and offices. Free 3D design consult. Projects from ₹7 lakh.", href: "/interiors/", cta: "See our work" },
+              { icon: "₹", title: "Home Loans", desc: "One application across 150+ banks, including NRI home loans.", href: "/home-loans/", cta: "Check options" },
+              { icon: "✈", title: "NRI Services", desc: "Buy, manage or sell Bangalore property from abroad, without flying down.", href: "/nri/", cta: "NRI services" },
             ].map((s) => (
               <Link
                 key={s.title}
@@ -306,6 +286,47 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ───────── INTERIORS ───────── */}
+      <section className="py-24 border-t border-[#DDD8CE]" style={{ background: "#EDE8DF" }}>
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="eyebrow mb-3">Home Interiors</div>
+            <h2 className="text-4xl md:text-5xl leading-tight mb-5" style={{ ...serif, color: "#1A1410", fontWeight: 400 }}>
+              Bought a home? <em className="not-italic" style={{ color: "#C9A055", fontStyle: "italic" }}>Let&apos;s finish it.</em>
+            </h2>
+            <p className="text-[15px] mb-6" style={{ fontFamily: "var(--sans)", color: "#5A4F40", lineHeight: 1.85 }}>
+              Complete interiors for new flats, old flat renovations, villas and offices, with our established design
+              partner. Free consultation and 3D design, factory-made modular furniture, and one point of contact from
+              us. Projects from ₹7 lakh.
+            </p>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {[
+                ["2 BHK", "/interiors/2bhk-interior-design-bangalore/"],
+                ["3 BHK", "/interiors/3bhk-interior-design-bangalore/"],
+                ["New flats", "/interiors/new-flat-interiors-bangalore/"],
+                ["Old flat renovation", "/interiors/old-flat-renovation-bangalore/"],
+                ["Kitchens & wardrobes", "/interiors/modular-kitchen-and-wardrobes-bangalore/"],
+                ["Villas", "/interiors/villa-interior-design-bangalore/"],
+                ["Offices", "/interiors/office-interior-design-bangalore/"],
+              ].map(([t, h]) => (
+                <Link key={h} href={h} className="px-4 py-2 bg-white border border-[#DDD8CE] hover:border-[#C9A055] text-[13px] transition" style={{ fontFamily: "var(--sans)", color: "#1A1410" }}>
+                  {t}
+                </Link>
+              ))}
+            </div>
+            <Link href="/interiors/" className="inline-block bg-[#C9A055] text-white px-8 py-4 hover:bg-[#b8913e] transition" style={{ fontFamily: "var(--sans)", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", fontWeight: 700 }}>
+              See our interior work
+            </Link>
+          </div>
+          <figure>
+            <video src="/interiors/3bhk-before-after-hsr-layout-bengaluru.mp4" poster="/interiors/3bhk-before-after-hsr-layout-bengaluru-poster.jpg" autoPlay muted loop playsInline preload="metadata" className="w-full border border-[#DDD8CE]" aria-label="A 3 BHK in HSR Layout, Bengaluru, from bare flat to finished home" />
+            <figcaption className="mt-2 text-[12px]" style={{ fontFamily: "var(--sans)", color: "#7A6F60" }}>
+              Before and after: a 3 BHK (1,550 sq ft) in HSR Layout, Bengaluru.
+            </figcaption>
+          </figure>
         </div>
       </section>
 

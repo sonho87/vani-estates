@@ -11,8 +11,8 @@ const navItems = [
   { label: "New Projects", href: "/projects/" },
   { label: "NRI",          href: "/nri/" },
   { label: "Management",   href: "/property-management/" },
+  { label: "Interiors",    href: "/interiors/" },
   { label: "About Us",     href: "/about/" },
-  { label: "Team",         href: "/about/#team" },
   { label: "Blog",         href: "/blog/" },
   { label: "Contact",      href: "/contact/" },
 ];
@@ -73,12 +73,10 @@ function isActive(label: string, pathname: string, filter: string | null, teamIn
       return pathname === "/nri/";
     case "Management":
       return pathname === "/property-management/";
-    case "Management":
-      return pathname === "/property-management/";
+    case "Interiors":
+      return pathname.startsWith("/interiors");
     case "About Us":
-      return pathname === "/about/" && !teamInView;
-    case "Team":
-      return pathname === "/about/" && teamInView;
+      return pathname === "/about/";
     case "Blog":
       return pathname.startsWith("/blog");
     case "Contact":
@@ -183,7 +181,7 @@ function ActualHeader({
             );
           })}
           <Link
-            href="/contact/"
+            href="/sell-your-property/"
             className="ml-2 text-[12px] hover:bg-[#C9A055] hover:text-white transition"
             style={{
               fontFamily: "var(--sans)",
@@ -258,7 +256,7 @@ function ActualHeader({
             );
           })}
           <Link
-            href="/contact/"
+            href="/sell-your-property/"
             onClick={() => setOpen(false)}
             className="mt-4 mb-3 bg-[#C9A055] text-white text-center text-sm font-semibold px-5 py-3 hover:bg-[#b8913e] transition"
             style={{ fontFamily: "var(--sans)", letterSpacing: 1.5, textTransform: "uppercase" }}
