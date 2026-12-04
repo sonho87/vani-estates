@@ -58,7 +58,15 @@ export default async function InteriorServicePage({ params }: any) {
       </section>
 
       <div className="max-w-5xl mx-auto px-6 py-16 space-y-16">
-        {s.image && (
+        {s.video && (
+          <figure>
+            <video src={`${s.video}.mp4`} poster={`${s.video}-poster.jpg`} autoPlay muted loop playsInline preload="metadata" className="w-full border border-[#DDD8CE]" aria-label={s.videoCaption} />
+            <figcaption className="mt-2 text-[12px]" style={{ ...sans, color: "#7A6F60" }}>
+              Before and after: {s.videoCaption}. Completed work by our interiors partner.
+            </figcaption>
+          </figure>
+        )}
+        {s.image && !s.video && (
           <figure>
             <img src={s.image} alt={s.imageAlt} loading="lazy" className="w-full max-h-[560px] object-cover border border-[#DDD8CE]" />
             <figcaption className="mt-2 text-[12px]" style={{ ...sans, color: "#7A6F60" }}>

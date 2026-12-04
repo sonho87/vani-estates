@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { interiorServices, interiorGallery, INTERIORS_UPDATED } from "@/lib/interiors";
+import { interiorServices, interiorGallery, beforeAfter, INTERIORS_UPDATED } from "@/lib/interiors";
 import InteriorsForm from "./InteriorsForm";
 
 const serif = { fontFamily: "var(--serif)" };
@@ -83,6 +83,21 @@ export default function InteriorsPage() {
                 <p className="text-[13px] mb-3" style={{ ...sans, color: "#7A6F60", lineHeight: 1.7 }}>Projects from ₹7 lakh</p>
                 <span className="text-[12px]" style={{ ...sans, color: "#C9A055", fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase" }}>See costs →</span>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <div className="text-center mb-10">
+            <div className="eyebrow mb-3">Before and after</div>
+            <h2 className="text-4xl md:text-5xl" style={{ ...serif, color: "#1A1410", fontWeight: 400 }}>From bare walls to a finished home</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {beforeAfter.map((v: any) => (
+              <figure key={v.src}>
+                <video src={`${v.src}.mp4`} poster={`${v.src}-poster.jpg`} autoPlay muted loop playsInline preload="metadata" className="w-full border border-[#DDD8CE]" aria-label={v.caption} />
+                <figcaption className="mt-2 text-[13px]" style={{ ...sans, color: "#7A6F60" }}>{v.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </section>
